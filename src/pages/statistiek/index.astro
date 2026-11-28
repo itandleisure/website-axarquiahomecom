@@ -5,8 +5,11 @@
 // apps-script/statistieken/Dashboard.html; pas die twee samen aan.
 // Geen menu, geen cookiebanner, geen analytics, niet in de sitemap en noindex.
 import { site } from '../../data/site';
+import aiVolume from '../../data/ai-vragen-volume.json';
 
 const url = site.statsDashboardUrl;
+// Geschat AI-zoekvolume per vraag (DataForSEO), zie src/data/ai-vragen-volume.json.
+const aiVol = { gemeten: aiVolume.gemeten, vragen: aiVolume.vragen };
 ---
 <!doctype html>
 <html lang="nl" data-noindex>
@@ -135,7 +138,7 @@ const url = site.statsDashboardUrl;
 
     <div class="card">
       <h2>Vragen aan AI</h2>
-      <p class="sub">Wordt Axarquía Home genoemd bij deze vragen?</p>
+      <p class="sub">Wordt Axarquía Home genoemd bij deze vragen? Dit zijn vaste voorbeeldvragen. Hoe vaak iets precies aan AI gevraagd wordt maakt niemand bekend; de kolom <em>Zoekvolume (schatting)</em> laat zien hoe vaak het onderwerp van de vraag gemiddeld per maand in AI-tools opduikt (DataForSEO, afgeleid van Google-cijfers; NL = Nederland, EN = Verenigd Koninkrijk).</p>
       <div class="tbl" id="prompts"></div>
     </div>
 
@@ -170,7 +173,7 @@ const url = site.statsDashboardUrl;
   </details>
 </div>
 
-<script is:inline define:vars={{ url }}>
+<script is:inline define:vars={{ url, aiVol }}>
 let D;
 const TAAL_NAAM = { alle: 'Alle talen', nl: 'Nederlands', en: 'Engels', de: 'Duits' };
 const LAND = { 2528: 'NL', 2056: 'BE', 2724: 'ES', 2826: 'UK', 2276: 'DE' };
@@ -310,11 +313,23 @@ function ai() {
     })) + `<p class="sub">Meting van ${esc(laatste)}. Zichtbaar = in hoeveel procent van de antwoorden de site genoemd wordt.</p>`;
 }
 
+function aiVolume(vraag) {
+  const v = aiVol.vragen[vraag] || aiVol.vragen[Object.keys(aiVol.vragen).find((k) => k.toLowerCase().trim() === String(vraag).toLowerCase().trim())];
+  return v || null;
+}
+
 function prompts() {
-  const r = D.aiPrompts.filter((x) => taal === 'alle' || x[1] === taal).sort((a, b) => (a[3] === 'ja' ? -1 : 1) - (b[3] === 'ja' ? -1 : 1));
+  const vol = (x) => { const v = aiVolume(x[2]); return v ? v.volume : -1; };
+  const r = D.aiPrompts.filter((x) => taal === 'alle' || x[1] === taal)
+    .sort((a, b) => ((a[3] === 'ja' ? -1 : 1) - (b[3] === 'ja' ? -1 : 1)) || vol(b) - vol(a));
   document.getElementById('prompts').innerHTML = r.length ? tabel(
-    [['Vraag'], ['Genoemd'], ['Wie wel']],
-    r.map((x) => [esc(x[2]), x[3] === 'ja' ? `<span class="ja">✓ ja${x[4] ? ' (#' + fmt(x[4]) + ')' : ''}</span>` : '<span class="d">nee</span>', `<span class="d">${esc(x[6])}</span>`]))
+    [['Vraag'], ['Zoekvolume (schatting)', 1], ['Genoemd'], ['Wie wel']],
+    r.map((x) => {
+      const v = aiVolume(x[2]);
+      const z = !v ? '<span class="d">nog niet gemeten</span>'
+        : (v.volume < 5 ? 'minder dan 5' : '± ' + fmt(v.volume)) + `<br><span class="d">${esc(v.onderwerp)}</span>`;
+      return [esc(x[2]), z, x[3] === 'ja' ? `<span class="ja">✓ ja${x[4] ? ' (#' + fmt(x[4]) + ')' : ''}</span>` : '<span class="d">nee</span>', `<span class="d">${esc(x[6])}</span>`];
+    })) + `<p class="sub">Zoekvolume = gemiddeld aantal keer per maand dat het onderwerp (kleine tekst) in AI-tools gezocht wordt, over het afgelopen jaar. Schatting, gemeten ${esc(aiVol.gemeten)}.</p>`
     : leeg('De eerste meting volgt na de wekelijkse update.');
 }
 
