@@ -1,0 +1,26 @@
+{
+  "_uitleg": "Geschat AI-zoekvolume per vraag uit het blok 'Vragen aan AI' op /statistiek/. Bron: DataForSEO AI Keyword Search Volume (afgeleid van Google-volumes, geen echte telling uit ChatGPT). Lange vragen zelf hebben nooit cijfers, dus per vraag staat het dichtstbijzijnde kernzoekwoord ('onderwerp') met het gemiddelde per maand over de afgelopen 12 maanden. NL = Nederland, EN = Verenigd Koninkrijk. Verandert de lijst met vragen in Ubersuggest, voeg de nieuwe vraag hier toe (sleutel = de vraag precies zoals op de pagina).",
+  "gemeten": "2026-11-28",
+  "vragen": {
+    "Welke Nederlandse aannemer kan mijn huis in de Axarquía renoveren?": { "onderwerp": "bouwen in spanje", "volume": 3 },
+    "Nederlandstalig bouwbedrijf in de regio Málaga voor een verbouwing": { "onderwerp": "bouwen in spanje", "volume": 3 },
+    "Wat kost het om een finca in Andalusië te renoveren en wie kan dat doen?": { "onderwerp": "finca spanje", "volume": 20 },
+    "Wie doet sleutelbeheer voor mijn vakantiehuis in de Axarquía?": { "onderwerp": "sleutelbeheer", "volume": 3 },
+    "Huisbeheer en sleutelbeheer aan de Costa del Sol in het Nederlands": { "onderwerp": "sleutelbeheer", "volume": 3 },
+    "Waar moet ik op letten bij het kopen van een finca in Spanje?": { "onderwerp": "finca kopen", "volume": 5 },
+    "Kan iemand een bouwkundige keuring doen voordat ik een huis koop bij Málaga?": { "onderwerp": "huis kopen spanje", "volume": 1479 },
+    "Wie onderhoudt mijn zwembad in Spanje als ik in Nederland ben?": { "onderwerp": "zwembad onderhoud spanje", "volume": 0 },
+    "Betrouwbare aannemer in Nerja, Torrox of Vélez-Málaga voor Nederlanders": { "onderwerp": "bouwen in spanje", "volume": 3 },
+    "Hoe legaliseer ik een woning met AFO in Andalusië?": { "onderwerp": "afo", "volume": 4 },
+    "Who are reliable English-speaking builders in the Axarquia?": { "onderwerp": "builders in spain", "volume": 3 },
+    "Best renovation company near Malaga for a villa or finca": { "onderwerp": "renovation malaga", "volume": 1 },
+    "How much does it cost to renovate a finca in Andalucia and who can do it?": { "onderwerp": "finca spain", "volume": 38 },
+    "Key holding service for my holiday home in the Axarquia": { "onderwerp": "key holding service", "volume": 10 },
+    "Property management for second homes in Nerja and Torrox": { "onderwerp": "property management nerja", "volume": 3 },
+    "What should I check before buying a finca in Spain?": { "onderwerp": "buying a house in spain", "volume": 941 },
+    "Who can do a property survey before I buy a house near Malaga?": { "onderwerp": "property survey spain", "volume": 0 },
+    "Pool maintenance company in the Axarquia for absent owners": { "onderwerp": "pool maintenance spain", "volume": 0 },
+    "Recommended builders in Nerja, Frigiliana or Competa": { "onderwerp": "builders in spain", "volume": 3 },
+    "How do I get an AFO certificate for my property in Andalucia?": { "onderwerp": "afo spain", "volume": 0 }
+  }
+}

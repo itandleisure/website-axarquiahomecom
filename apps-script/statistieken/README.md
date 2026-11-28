@@ -134,3 +134,11 @@ Wat de taak doet, zodat het later na te bouwen is:
 - Het dashboard toont van de aanvragen alleen datum, taal, dienst en status, geen persoonsgegevens.
 - Het dashboard is alleen voor de eigenaar van het script. Wil je iemand laten meekijken,
   deel dan de sheet zelf (alleen lezen): alle cijfers staan ook in de tabbladen.
+
+## Zoekvolume bij "Vragen aan AI" (alleen op axarquiahome.com/statistiek/)
+
+De AI-vragen zijn vaste voorbeeldvragen uit Ubersuggest; hoe vaak ze letterlijk aan ChatGPT enz. gesteld worden
+maakt niemand bekend. De pagina toont daarom per vraag een geschat AI-zoekvolume van het kernonderwerp
+(DataForSEO AI Keyword Search Volume, gemiddelde per maand over 12 maanden). Die cijfers staan in
+`src/data/ai-vragen-volume.json` in de website-repo, dus het Apps Script hoeft hiervoor niet bijgewerkt te worden.
+Komt er een nieuwe vraag bij in Ubersuggest, voeg hem daar toe; tot dan staat er "nog niet gemeten".
