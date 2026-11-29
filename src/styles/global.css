@@ -374,3 +374,9 @@ a.card:hover { border-color: var(--ink); color: var(--ink); }
 .contact-person p { margin: 0; }
 .contact-person .name { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; color: #fff; }
 .contact-phone { display: inline-block; font-family: var(--serif); font-weight: 800; font-size: 1.4rem; margin: 4px 0 18px; }
+
+/* Aanvraagblok bovenaan reparatiepagina's (RepairCta.astro) */
+.repair-cta { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; background: var(--sand); border-left: 4px solid var(--ochre); padding: 16px 20px; margin: 1.2em 0 1.6em; }
+.repair-cta p { margin: 0; }
+.repair-cta-title { font-family: var(--serif); font-weight: 700; font-size: 1.08rem; }
+.repair-cta .btn { flex-shrink: 0; }

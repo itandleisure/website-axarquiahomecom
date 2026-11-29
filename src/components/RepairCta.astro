@@ -1,0 +1,25 @@
+---
+// Opvallend aanvraagblok bovenaan reparatiepagina's (problemen, lekkage): bezoekers met een acuut
+// probleem willen het laten oplossen, niet eerst de hele pagina lezen. Linkt naar het aanvraagformulier
+// met dienst en onderwerp alvast ingevuld.
+import { ui, path, type Lang } from '../i18n';
+
+interface Props { lang: Lang; dienst?: string; onderwerp?: string; title?: string; }
+const { lang, dienst = 'onderhoud', onderwerp } = Astro.props;
+const text = {
+  nl: { title: 'Liever meteen laten oplossen?', text: 'Een vakman uit de Axarquía zoekt de oorzaak en repareert het. Ook als u zelf niet in Spanje bent. Vrijblijvend, binnen 24 uur reactie.', btn: 'Laat het oplossen' },
+  en: { title: 'Rather have it fixed straight away?', text: 'A local tradesman in the Axarquía finds the cause and repairs it, even if you are not in Spain. No obligation, reply within 24 hours.', btn: 'Get it fixed' },
+  de: { title: 'Lieber gleich beheben lassen?', text: 'Ein Handwerker aus der Axarquía findet die Ursache und repariert sie, auch wenn Sie nicht in Spanien sind. Unverbindlich, Antwort innerhalb von 24 Stunden.', btn: 'Jetzt beheben lassen' },
+  sv: { title: 'Hellre få det fixat direkt?', text: 'En hantverkare i Axarquía hittar orsaken och lagar det, även om du inte är i Spanien. Utan förpliktelser, svar inom 24 timmar.', btn: 'Få det fixat' },
+  es: { title: '¿Prefiere que lo arreglemos?', text: 'Un profesional de la Axarquía localiza la causa y la repara, aunque usted no esté en España. Sin compromiso, respuesta en 24 horas.', btn: 'Solicitar reparación' },
+}[lang] ?? { title: '', text: '', btn: ui[lang].askAdvice };
+const q = new URLSearchParams({ dienst, ...(onderwerp ? { onderwerp } : {}) }).toString();
+const href = `${path(lang, 'request')}?${q}`;
+---
+<div class="repair-cta">
+  <div>
+    <p class="repair-cta-title">{Astro.props.title ?? text.title}</p>
+    <p class="note">{text.text}</p>
+  </div>
+  <a class="btn" href={href} data-cta="repair-top">{text.btn}</a>
+</div>

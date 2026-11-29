@@ -5,6 +5,7 @@ const toc = [
   { id: 'how', label: 'How we compared' },
   { id: 'types', label: 'Fixed, indexed or PVPC?' },
   { id: 'comparison', label: 'Comparison: virtual battery and solar export' },
+  { id: 'nosolar', label: 'No solar panels: what to compare' },
   { id: 'situation', label: 'What suits your situation?' },
   { id: 'tariff', label: 'Off-peak hours, contracted power and EV charging' },
   { id: 'charger', label: 'EV chargers from energy suppliers' },
@@ -14,6 +15,10 @@ const toc = [
 ];
 
 const faq = [
+  {
+    q: 'What are the main electricity companies in Spain?',
+    a: 'The largest are Iberdrola, Endesa and Naturgy, which between them supply most Spanish homes, followed by Repsol and TotalEnergies. Newer online suppliers such as Octopus Energy, Holaluz, Factorenergia, Energía Nufri and the cooperative Som Energia often have simpler tariffs. The grid and the meter are the same whichever you pick: in the Axarquía they belong to e-distribución.',
+  },
   {
     q: 'Which is the cheapest electricity provider in Spain?',
     a: 'That depends on when you use power, how much you export and how often you are there. A provider with a high export rate can work out more expensive overall if the power you buy is costly. Always compare using your own usage, for example with the official CNMC comparison tool.',
@@ -78,6 +83,21 @@ const faq = [
   </div>
   <p>What stands out: the differences in export rates are small (a few cents per kWh), the differences in terms are large. Whether you can share credit with a second home, how long it stays valid and whether a mandatory add-on service is attached often matter more over a few years than half a cent on the export rate. And do not forget the price of the power you do buy: in winter it makes up most of your bill.</p>
 
+  <h2 id="nosolar">No solar panels: what to compare</h2>
+  <p>Without solar panels the export rate and virtual battery do not matter. A Spanish electricity bill then has three parts you can influence, plus taxes you cannot:</p>
+  <div style="overflow-x:auto">
+  <table class="prices">
+    <thead><tr><th>Part of the bill</th><th>Spanish term</th><th>What to look at</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Standing charge</strong></td><td><em>término de potencia</em></td><td>A price per kW of contracted power per day. You pay it even when the house is empty, so for a holiday home it is often the largest part of the bill.</td></tr>
+      <tr><td><strong>Energy price</strong></td><td><em>término de energía</em></td><td>The price per kWh, one price all day or different per period (peak, mid, off-peak). Compare using your own usage, not the headline price.</td></tr>
+      <tr><td><strong>Add-on services</strong></td><td><em>servicios adicionales</em></td><td>Maintenance plans, insurance or “smart” assistants of a few euros a month. Often added when signing up and easy to overlook.</td></tr>
+      <tr><td>Taxes and meter rental</td><td><em>impuesto eléctrico</em>, IVA, <em>alquiler de contador</em></td><td>Set by law or by the grid operator, the same with every supplier.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>For a holiday home that is empty for much of the year, the cheapest choice is usually a supplier with a low standing charge, combined with contracted power that is no higher than you need. For a home you live in all year, the energy price per period matters more. The big three, Iberdrola, Endesa and Naturgy, have the most offices and the widest choice of plans; the smaller online suppliers often have simpler, cheaper tariffs but deal with you only by phone, app or email.</p>
+
   <h2 id="situation">What suits your situation?</h2>
   <ul>
     <li><strong>Holiday home with solar panels, empty for months.</strong> You export a lot while you are away. A free virtual battery that does not expire matters most here. A high export rate is a bonus.</li>
@@ -87,6 +107,8 @@ const faq = [
     <li><strong>Holiday letting.</strong> Guests use a lot, often in summer when the panels produce most. A fixed price per kWh gives the clearest picture. Smart energy management stops the air con running flat out all day.</li>
     <li><strong>No solar panels.</strong> The virtual battery plays no part. Just compare the price per kWh, the standing charge and your contracted power, and see whether PVPC works out cheaper.</li>
   </ul>
+
+  <p>Want a power cut, a tripping main switch or old wiring fixed? That is a job for an electrician, not your supplier. See <a href="/en/problems/power-keeps-tripping/">power keeps tripping</a> and <a href="/en/costs/electrical-rewiring/">electrical rewiring</a>.</p>
 
   <h2 id="tariff">Off-peak hours, contracted power and EV charging</h2>
   <p>Almost every Spanish home is on the 2.0TD grid tariff, with prices that vary by time of day:</p>

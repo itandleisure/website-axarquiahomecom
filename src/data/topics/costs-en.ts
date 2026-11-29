@@ -301,7 +301,7 @@ export const costsEn: Topic[] = [
       {
         id: 'power',
         h: 'Electricity supply and solar panels',
-        html: '<p>Many older homes have a low contracted power (<em>potencia contratada</em>), for example 3.45 kW. With air conditioning, an induction hob and a heat pump you often need 5.75 kW or more. You increase it through your electricity supplier, which may require an inspection certificate (<em>boletín eléctrico</em>). With solar panels you generate much of the electricity for daytime cooling on your own roof.</p>',
+        html: '<p>Many older homes have a low contracted power (<em>potencia contratada</em>), for example 3.45 kW. With air conditioning, an induction hob and a heat pump you often need 5.75 kW or more. You increase it through your <a href="/en/guides/electricity-providers-spain-compared/">electricity supplier</a>, which may require an inspection certificate (<em>boletín eléctrico</em>). With solar panels you generate much of the electricity for daytime cooling on your own roof.</p>',
       },
       {
         id: 'grants',
@@ -319,6 +319,7 @@ export const costsEn: Topic[] = [
       { href: '/en/maintenance/', label: 'Maintenance and repairs' },
       { href: '/en/renovation/', label: 'Renovation and building work' },
       { href: '/en/problems/damp-and-mould/', label: 'Damp and mould in your home' },
+      { href: '/en/guides/electricity-providers-spain-compared/', label: 'Guide: electricity companies and tariffs compared' },
     ],
     related: ['costs:dak', 'problems:vocht', 'costs:keuken'],
     sources: [
@@ -510,7 +511,7 @@ export const costsEn: Topic[] = [
       {
         id: 'afwezig',
         h: 'Are solar panels worth it if you are only in Spain part of the year?',
-        html: '<p>Yes, but it works differently from the UK. Power you do not use goes to the grid. In Spain you get a credit for it on your electricity bill through <em>compensación simplificada</em>, but it is lower than what you pay for power and the bill can never go below zero. A few tips:</p><ul><li>Choose a smaller system that matches what the house uses while you are away: fridge, pool pump, alarm, dehumidifier.</li><li>Ask your supplier about a virtual battery (<em>batería virtual</em>): it saves the credit for the months you are there.</li><li>If you rent the house out, guests use the power in summer and the system pays for itself faster.</li></ul>',
+        html: '<p>Yes, but it works differently from the UK. Power you do not use goes to the grid. In Spain you get a credit for it on your electricity bill through <em>compensación simplificada</em>, but it is lower than what you pay for power and the bill can never go below zero. A few tips:</p><ul><li>Choose a smaller system that matches what the house uses while you are away: fridge, pool pump, alarm, dehumidifier.</li><li>Ask your supplier about a virtual battery (<em>batería virtual</em>): it saves the credit for the months you are there. We compare the terms in <a href="/en/guides/electricity-providers-spain-compared/">electricity providers in Spain compared</a>.</li><li>If you rent the house out, guests use the power in summer and the system pays for itself faster.</li></ul>',
       },
       {
         id: 'terugverdienen',
@@ -603,7 +604,7 @@ export const costsEn: Topic[] = [
       {
         id: 'vermogen',
         h: 'More power (potencia contratada)',
-        html: '<p>In Spain you choose how many kilowatts you can use at the same time. Many older houses have 3.45 or 4.6 kW. With air con, induction, a heat pump or a pool pump you often need 5.75 to 9.2 kW. You raise it through your electricity supplier. If the installation is more than twenty years old or a lot changes, the network operator (in the Axarquía usually e-distribución) asks for a new boletín. The operator charges a one-off connection fee of a few tens to a few hundred euros. Note that more power also means a higher fixed charge on your bill.</p>',
+        html: '<p>In Spain you choose how many kilowatts you can use at the same time. Many older houses have 3.45 or 4.6 kW. With air con, induction, a heat pump or a pool pump you often need 5.75 to 9.2 kW. You raise it through your <a href="/en/guides/electricity-providers-spain-compared/">electricity supplier</a>. If the installation is more than twenty years old or a lot changes, the network operator (in the Axarquía usually e-distribución) asks for a new boletín. The operator charges a one-off connection fee of a few tens to a few hundred euros. Note that more power also means a higher fixed charge on your bill.</p>',
       },
       {
         id: 'wanneer',
@@ -631,6 +632,7 @@ export const costsEn: Topic[] = [
       { href: '/en/renovation/', label: 'Renovation and building work' },
       { href: '/en/property-survey/', label: 'Pre-purchase survey' },
       { href: '/en/guides/renovation-costs-spain/', label: 'Guide: how much does it cost to renovate a house in Spain?' },
+      { href: '/en/guides/electricity-providers-spain-compared/', label: 'Guide: Spanish electricity companies and tariffs compared' },
     ],
     related: ['problems:stroom', 'costs:zonnepanelen', 'costs:airco'],
     sources: [
@@ -1166,6 +1168,39 @@ export const costsEn: Topic[] = [
         },
       },
       {
+        id: 'voorbeeld',
+        h: 'Example: a whole village house',
+        html: '<p>A two-storey village house with eight windows, one sliding door to the terrace and roller shutters on the ground floor, all in thermally broken aluminium with double glazing. Indicative prices excluding VAT:</p>',
+        table: {
+          head: ['Item', 'Indication'],
+          rows: [
+            ['8 windows of about 120 × 120 cm, fitted', '€3,200 – €6,400'],
+            ['1 sliding door to the terrace, 2.5 m wide', '€1,500 – €2,500'],
+            ['4 roller shutters on the ground floor', '€1,000 – €2,400'],
+            ['Fly screens for all windows', '€500 – €1,200'],
+            ['Making good: plaster, paint and window sills', '€400 – €1,000'],
+            ['<strong>Total</strong>', '<strong>€6,600 – €13,500</strong>'],
+          ],
+          note: 'Thick old stone walls, non-standard sizes or a protected facade in the historic centre push the price up. uPVC is usually slightly cheaper than aluminium.',
+        },
+      },
+      {
+        id: 'material',
+        h: 'Aluminium or uPVC in Spain?',
+        table: {
+          head: ['', 'Thermally broken aluminium', 'uPVC'],
+          rows: [
+            ['Insulation', 'Good (with thermal break)', 'Very good'],
+            ['Strong sun and heat', 'Very stable, any colour', 'Choose a sun-resistant profile; dark colours can warp'],
+            ['Slim frames, large glass', 'Yes, ideal for sliding doors', 'Frames are wider'],
+            ['Sea air on the coast', 'Choose a marine-grade coating', 'Does not corrode'],
+            ['Maintenance', 'Almost none', 'Almost none'],
+            ['Price', 'Slightly higher', 'Slightly lower'],
+          ],
+          note: 'In Spain aluminium is far more common than in the UK or the Netherlands, so local fitters and spare parts are easier to find.',
+        },
+      },
+      {
         id: 'kiezen',
         h: 'Which window and which glass?',
         html: `<ul>
@@ -1190,11 +1225,17 @@ export const costsEn: Topic[] = [
       { q: 'How long does it take to replace windows?', a: 'The windows are made to measure, which usually takes three to six weeks. Fitting takes about half a day per window, a whole house two to four days.' },
       { q: 'Do new windows help against condensation and mould?', a: 'Often, yes. With double glazing and an insulated frame the inside of the window is much less cold, so less condensation forms. Do keep ventilating. See draughts and condensation at windows.' },
       { q: 'Can I replace just the glass?', a: 'If the frames are sound and deep enough for double glazing, yes. With old thin aluminium frames without a thermal break the frame stays cold, so a new window is the better investment.' },
+      { q: 'Is double glazing worth it in the south of Spain?', a: 'Yes. In summer it keeps the heat out, especially with solar control glass, so the air con runs less. In winter, when stone houses in the Axarquía feel cold and damp, it stops draughts and condensation. Many owners notice the difference on their electricity bill in the first year.' },
+      { q: 'Can windows be replaced while I am not in Spain?', a: 'Yes. A fitter measures up, you approve the quote and the colour from photos, and the windows are fitted on a date that suits you. Someone with your keys lets the fitters in and checks the result.' },
+      { q: 'Do I pay 21% VAT on new windows?', a: 'Usually yes, 21% IVA. For some renovation work on a home that is lived in, a reduced 10% rate can apply if the materials are less than 40% of the price. Ask the fitter which rate applies to your job.' },
     ],
     links: [
       { href: '/en/problems/draughts-and-condensation-at-windows/', label: 'Draughts and condensation at windows' },
       { href: '/en/problems/damp-and-mould/', label: 'Damp and mould' },
       { href: '/en/renovation/', label: 'Renovation' },
+      { href: '/en/guides/insulating-your-house-in-spain/', label: 'Guide: insulating your house in Spain' },
+      { href: '/en/guides/energy-efficiency-grants-spain/', label: 'Guide: energy efficiency grants in Spain' },
+      { href: '/en/guides/awnings-shutters-insect-screens-spain/', label: 'Guide: awnings, shutters and insect screens' },
     ],
     related: ['problems:tocht', 'costs:airco', 'problems:vocht'],
     sources: [
@@ -1203,7 +1244,8 @@ export const costsEn: Topic[] = [
     ],
     ctaTitle: 'New windows for your house?',
     ctaText: 'Send photos of your windows and rough sizes. You get advice on material and glass, and a price per window.',
-    minutes: 5,
+    minutes: 7,
     published: '2026-11-05',
+    updated: '2026-11-29',
   },
 ];

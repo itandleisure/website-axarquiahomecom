@@ -215,6 +215,28 @@ export const costsNl: Topic[] = [
         },
       },
       {
+        id: 'voorbeeld',
+        h: 'Rekenvoorbeeld: betonnen bad op een finca',
+        html: '<p>Een betonnen bad van 8 × 4 meter op een licht hellend perceel bij Cómpeta, met een terras van natuursteen rondom en een zoutsysteem. Indicatie exclusief btw:</p>',
+        table: {
+          head: ['Post', 'Indicatie'],
+          rows: [
+            ['Project technicus, vergunning en bouwleges', '€ 2.500 – € 4.500'],
+            ['Graafwerk, afvoer grond en een keermuur aan de lage kant', '€ 4.000 – € 8.000'],
+            ['Bad in gespoten beton met gresite, trap en skimmers', '€ 16.000 – € 22.000'],
+            ['Filter, pomp, zoutelektrolyse en ledverlichting', '€ 3.000 – € 5.000'],
+            ['Terras rondom (± 40 m²) en aansluiting stroom en water', '€ 4.000 – € 8.000'],
+            ['<strong>Totaal</strong>', '<strong>€ 29.500 – € 47.500</strong>'],
+          ],
+          note: 'Op een vlak perceel aan de kust valt het graafwerk lager uit; op een steile helling of in rotsgrond hoger. Ziet u op een offerte één totaalbedrag, vraag dan om deze opsplitsing.',
+        },
+      },
+      {
+        id: 'klein',
+        h: 'Kleiner zwembad of plunge pool',
+        html: '<p>Niet elk perceel heeft ruimte voor 8 × 4 meter. Een klein bad (<em>piscina pequeña</em> of plunge pool) van ongeveer 4 × 2,5 meter past op een dakterras van een nieuwbouwhuis, een binnenplaats van een dorpshuis of een smal terras van een finca. Reken op <strong>€ 12.000 tot € 20.000</strong> voor een betonnen bad met filter, of € 8.000 tot € 15.000 voor een kleine prefab kuip. Het scheelt minder dan u denkt, omdat vergunning, techniek en aansluitingen bijna even duur zijn als bij een groot bad. De jaarkosten liggen wel duidelijk lager. Op een dakterras laat u eerst een constructeur rekenen of de vloer het gewicht draagt.</p>',
+      },
+      {
         id: 'bijkomend',
         h: 'Bijkomende kosten',
         table: {
@@ -242,12 +264,17 @@ export const costsNl: Topic[] = [
       { q: 'Hoelang duurt het bouwen van een zwembad?', a: 'Het werk zelf duurt vier tot acht weken. De vergunning kan, afhankelijk van de gemeente, enkele weken tot enkele maanden duren. Wie in de zomer wil zwemmen, begint in het najaar met de aanvraag.' },
       { q: 'Prefab of beton?', a: 'Prefab is sneller en vaak goedkoper, maar de maat en vorm liggen vast en de kuip moet over de weg aangevoerd worden. Op een finca met een smalle toegangsweg is dat soms onmogelijk. Beton is vrij in vorm en past op elke plek.' },
       { q: 'Wordt mijn huis meer waard met een zwembad?', a: 'In de Axarquía zoeken veel kopers en huurders een huis met zwembad. Voor vakantieverhuur is het bijna een vereiste. Het verhoogt dus vooral de verkoopbaarheid en de huurinkomsten.' },
+      { q: 'Wat kost een zwembad per m²?', a: 'Voor een betonnen bad met afwerking en techniek rekent u in de Axarquía grofweg op € 600 tot € 1.000 per m² wateroppervlak. Bij een klein bad ligt de prijs per m² hoger, omdat vergunning, pomp en filter vaste kosten zijn.' },
+      { q: 'Wanneer kan ik het beste een zwembad laten bouwen?', a: 'Vraag de vergunning in het najaar aan en laat in de winter of het vroege voorjaar bouwen. Dan zijn aannemers beter beschikbaar en is het bad klaar voor de zomer. Wie pas in april begint, zwemt vaak pas in augustus.' },
+      { q: 'Kan ik het zwembad laten bouwen als ik in Nederland ben?', a: 'Ja. Veel eigenaren regelen alles op afstand: de vergunning via een technicus, en tijdens de bouw krijgt u foto’s van elke fase. Spreek wel vooraf vaste betaalmomenten af per opgeleverde fase.' },
     ],
     links: [
       { href: '/nl/zwembad/', label: 'Zwembad bouwen en onderhoud' },
       { href: '/nl/problemen/legionella/', label: 'Legionella in zwembad, jacuzzi en leidingen' },
       { href: '/nl/zelf-doen/zwembad-zelf-aanleggen/', label: 'Zelf een zwembad aanleggen: alle stappen' },
       { href: '/nl/gidsen/afo-legaliseren-andalusie/', label: 'Gids: AFO en legaliseren' },
+      { href: '/nl/gidsen/zwembad-onderhoud-spanje/', label: 'Gids: zwembad onderhouden in Spanje' },
+      { href: '/nl/gidsen/vergunning-verbouwen-andalusie/', label: 'Gids: welke vergunning heeft u nodig?' },
     ],
     related: ['costs:buitenkeuken', 'problems:legionella', 'costs:airco'],
     sources: [
@@ -257,8 +284,9 @@ export const costsNl: Topic[] = [
     ],
     ctaTitle: 'Plannen voor een zwembad?',
     ctaText: 'Stuur foto’s van de plek en vertel wat u voor ogen heeft. U krijgt een eerste prijsindicatie en advies over de vergunning.',
-    minutes: 6,
+    minutes: 8,
     published: '2026-11-05',
+    updated: '2026-11-29',
   },
   {
     key: 'airco',
