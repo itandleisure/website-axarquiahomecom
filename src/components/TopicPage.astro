@@ -7,6 +7,7 @@ import Breadcrumbs from './Breadcrumbs.astro';
 import Faq from './Faq.astro';
 import Cta from './Cta.astro';
 import Todo from './Todo.astro';
+import RepairCta from './RepairCta.astro';
 import ChecklistSignup from './ChecklistSignup.astro';
 import { clusterChecklist } from '../data/clusters';
 import { site } from '../data/site';
@@ -65,6 +66,7 @@ const article = {
         <h1>{t.title}</h1>
         <p class="lead">{t.lead}</p>
         <p class="note">{u.updated} {fmt(t.updated ?? t.published)}</p>
+        {kind === 'problems' && <RepairCta lang={lang} dienst={t.dienst} onderwerp={t.onderwerp} />}
         <ArticlePhoto photo={photo.lead} lead />
         <div class="answer">
           <p class="answer-title">{u.shortAnswer}</p>

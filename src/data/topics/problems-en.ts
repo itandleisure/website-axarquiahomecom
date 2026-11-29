@@ -513,7 +513,7 @@ export const problemsEn: Topic[] = [
 <li>Check the consumer unit to see which switch is down: the main switch (too much power), the RCD or a single circuit.</li>
 <li>If the RCD trips: switch off all circuits, switch the RCD on, then switch the circuits back on one by one. The circuit that trips it again is where the problem is.</li>
 <li>Unplug everything on that circuit and try again. That way you find the leaking appliance.</li>
-<li>If the whole village is dark, report the fault to the network operator. The number is on your electricity bill.</li>
+<li>If the whole village is dark, report the fault to the network operator, not your <a href="/en/guides/electricity-providers-spain-compared/">electricity company</a>. The number is on your electricity bill.</li>
 <li>Never work on the consumer unit or on wet sockets yourself.</li>
 </ul>`,
       },
@@ -563,9 +563,9 @@ export const problemsEn: Topic[] = [
     key: 'waterdruk',
     slug: 'no-water-or-low-pressure',
     title: 'No water or low water pressure in your house in Spain',
-    seoTitle: 'No water or low water pressure in Spain: fixes and costs',
+    seoTitle: 'No water or low water pressure in Spain? Causes and fixes',
     short: 'No water or low pressure',
-    description: 'Only a trickle from the tap in your house in the Axarquía? An outage, empty tank, dry well, broken pump or a leak, and what the fix costs.',
+    description: 'No water from the tap, or just a trickle? Find the cause in 2 minutes with our table: outage, empty tank, pump, filter or leak. Plus what each fix costs.',
     lead: 'You arrive, turn on the tap and nothing comes out, or just a trickle. On a finca with a tank or well, but also in a village house on mains water, it happens more often than you would think.',
     keyword: 'no water house spain',
     dienst: 'onderhoud',
