@@ -277,12 +277,14 @@ function grafiek() {
 function zoekwoorden() {
   const r = D.gscZw.filter((x) => x[0] === taal).sort((a, b) => b[3] - a[3]).slice(0, 25);
   document.getElementById('zoekwoorden').innerHTML = r.length ? tabel(
-    [['Zoekwoord'], ['Klikken', 1], ['Vertoningen', 1], ['Positie', 1]],
+    [['Zoekwoord'], ['Zoekvolume', 1], ['Klikken', 1], ['Vertoningen', 1], ['Positie', 1]],
     r.map((x) => {
       const v = x[5] ? x[5] - x[4] : 0;
       const pijl = x[5] && Math.abs(v) >= 0.5 ? ` <span class="${v > 0 ? 'up' : 'down'}">${v > 0 ? '▲' : '▼'}${fmt(Math.abs(v), 0)}</span>` : '';
-      return [esc(x[1]), fmt(x[2]), fmt(x[3]), fmt(x[4], 1) + pijl];
-    })) : leeg('Nog geen zoekwoorden. Die verschijnen zodra Google de site toont.');
+      const land = x[6] ? ` <span class="d">${esc(x[6])}</span>` : '';
+      const vol = x[7] > 0 ? fmt(x[7]) + land : x[7] === 0 ? '<span class="d">&lt; 10</span>' + land : '<span class="d">·</span>';
+      return [esc(x[1]), vol, fmt(x[2]), fmt(x[3]), fmt(x[4], 1) + pijl];
+    })) + '<p class="sub">Zoekvolume = gemiddeld aantal zoekopdrachten per maand in Google, in het land van de taal (kleine letters). &lt; 10 = te weinig om te meten, · = nog niet gemeten (volgt na de nachtelijke update).</p>' : leeg('Nog geen zoekwoorden. Die verschijnen zodra Google de site toont.');
 }
 
 function posities() {

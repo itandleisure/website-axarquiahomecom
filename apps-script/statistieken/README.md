@@ -142,3 +142,19 @@ maakt niemand bekend. De pagina toont daarom per vraag een geschat AI-zoekvolume
 (DataForSEO AI Keyword Search Volume, gemiddelde per maand over 12 maanden). Die cijfers staan in
 `src/data/ai-vragen-volume.json` in de website-repo, dus het Apps Script hoeft hiervoor niet bijgewerkt te worden.
 Komt er een nieuwe vraag bij in Ubersuggest, voeg hem daar toe; tot dan staat er "nog niet gemeten".
+
+## Zoekvolume bij "Zoekwoorden in Google"
+
+Elke nacht na Search Console haalt het script (stap "Zoekvolume") het maandelijkse Google-zoekvolume op van de
+Search Console-zoekwoorden via DataForSEO (Google Ads-cijfers). Het land volgt de taal van de pagina waarop het
+zoekwoord de meeste vertoningen had: `/nl/` = Nederland, `/en/` = Verenigd Koninkrijk, `/de/` = Duitsland,
+`/sv/` = Zweden, `/es/` = Spanje. Gemeten volumes staan in de tab **Zoekvolume** en worden pas na 90 dagen
+opnieuw opgehaald, dus alleen nieuwe zoekwoorden kosten geld (één verzoek per land, ca. $0,075 voor tot 1000 zoekwoorden).
+
+Eenmalig instellen:
+1. Zoek in DataForSEO je API-login en API-wachtwoord op (app.dataforseo.com > API Access; het API-wachtwoord is niet je inlogwachtwoord).
+2. Zet ze in Projectinstellingen > Scripteigenschappen als `DATAFORSEO_LOGIN` en `DATAFORSEO_PASSWORD`.
+3. Plak de nieuwe `Statistieken.gs` en `Dashboard.html`, en draai `ververs` één keer met de hand.
+
+Zonder die twee eigenschappen slaat het script deze stap over; de kolom toont dan "·" (nog niet gemeten).
+"&lt; 10" betekent dat Google te weinig zoekopdrachten heeft om te melden.
