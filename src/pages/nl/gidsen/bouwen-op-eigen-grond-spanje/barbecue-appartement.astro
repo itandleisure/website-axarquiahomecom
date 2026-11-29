@@ -2,35 +2,63 @@
 import Guide from '../../../../components/Guide.astro';
 
 const toc = [
-  { id: 'kort', label: 'Mag het?' },
+  { id: 'kort', label: 'Mag je barbecueën op je balkon?' },
   { id: 'regels', label: 'Waar de regels staan' },
   { id: 'vve', label: 'Wat de VvE kan doen' },
+  { id: 'brand', label: 'Brandseizoen in Andalusië' },
+  { id: 'type', label: 'Gas, elektrisch of houtskool?' },
   { id: 'uitzoeken', label: 'Zo zoekt u het uit' },
-  { id: 'alternatieven', label: 'Wat vaak wel mag' },
+  { id: 'nederland', label: 'En in Nederland?' },
+  { id: 'checklist', label: 'Checklist vóór u de barbecue aansteekt' },
 ];
 
 const faq = [
+  { q: 'Mag je bbq’en op een balkon?', a: 'Er is geen wet die het verbiedt, niet in Spanje en niet in Nederland. Of het bij u mag, staat in de regels van uw vereniging van eigenaren (in Spanje de comunidad de propietarios) of in uw huurcontract. Daarnaast mag u de buren geen hinder bezorgen met rook. Elektrisch mag bijna altijd, houtskool het vaakst niet.' },
   { q: 'Is barbecueën op een balkon in Spanje bij wet verboden?', a: 'Er is geen landelijke wet die het verbiedt. Het verbod staat meestal in de statuten of het huishoudelijk reglement van de comunidad, soms in een gemeentelijke verordening. Daarnaast mag u de buren geen hinder bezorgen, en dat geldt ook voor rook.' },
+  { q: 'Mag een barbecue op het terras van een appartement?', a: 'Op een terras gelden dezelfde regels als op een balkon. Let wel op: een terras dat alleen u gebruikt, is juridisch vaak gemeenschappelijk eigendom met privégebruik. Een losse elektrische of gasbarbecue mag dan vaak wel, een gemetselde barbecue bouwen niet zonder toestemming van de comunidad.' },
   { q: 'Kan de VvE een barbecueverbod invoeren?', a: 'Ja. Een regel in het huishoudelijk reglement (normas de régimen interior) kan de vergadering met een gewone meerderheid aannemen. Een verbod in de statuten zelf vraagt in principe instemming van alle eigenaren.' },
   { q: 'Wat gebeurt er als ik me niet aan het verbod houd?', a: 'De voorzitter van de comunidad kan u eerst schriftelijk vragen te stoppen. Helpt dat niet, dan kan de VvE naar de rechter. Die kan het gebruik verbieden, een schadevergoeding opleggen en bij ernstige gevallen zelfs het gebruik van de woning tijdelijk ontzeggen.' },
+  { q: 'Mag ik in de zomer barbecueën op mijn balkon in de Axarquía?', a: 'Van 1 juni tot 15 oktober geldt in Andalusië het brandseizoen. Dan is vuur verboden in bos- en natuurgebied en in een strook van 400 meter eromheen. Een appartement aan de kust ligt daar meestal buiten, een complex in de heuvels soms niet. Kies in de zomer voor elektrisch of gas en vraag bij twijfel de gemeente.' },
   { q: 'Mag ik als huurder of vakantieganger barbecueën?', a: 'Huurders en gasten moeten zich aan dezelfde regels houden. Als eigenaar bent u verantwoordelijk, dus zet het in uw huisregels als u verhuurt.' },
 ];
 ---
-<Guide slug="bouwen-op-eigen-grond-barbecue-appartement" toc={toc} faq={faq} dienst="sleutelbeheer" ctaTitle="Een appartement in een complex?" ctaText="Wij houden uw appartement in de gaten als u er niet bent, en weten hoe het bij de comunidad werkt.">
-  <h2 id="kort">Mag het?</h2>
-  <p>Dat hangt af van uw complex. In veel appartementencomplexen aan de Costa del Sol en in de Axarquía is een barbecue op het terras of balkon verboden, vooral een houtskoolbarbecue. Elders mag het wel, of alleen elektrisch. Er is geen landelijke wet die het regelt: het staat in de regels van de vereniging van eigenaren (<em>comunidad de propietarios</em>).</p>
+<Guide slug="bouwen-op-eigen-grond-barbecue-appartement" toc={toc} faq={faq} dienst="renovatie" ctaTitle="Uw terras beter geschikt maken voor buiten koken?" ctaText="Een buitenstopcontact voor een elektrische grill, nieuwe tegels, een pergola of zonwering: wij doen het, en stemmen het waar nodig af met de comunidad.">
+  <h2 id="kort">Mag je barbecueën op je balkon?</h2>
+  <p>Er is geen wet die barbecueën op een balkon verbiedt, niet in Spanje en niet in Nederland. Of het bij u mag, hangt af van drie dingen:</p>
+  <ul>
+    <li><strong>De regels van uw complex</strong>: in Spanje de statuten en het huishoudelijk reglement van de vereniging van eigenaren (<em>comunidad de propietarios</em>), of uw huurcontract.</li>
+    <li><strong>Overlast</strong>: rook, stank en vonken die bij de buren naar binnen waaien, zijn bijna overal een reden om het te verbieden, ook als er geen regel is.</li>
+    <li><strong>Het soort barbecue</strong>: elektrisch mag bijna altijd, gas vaak, houtskool het minst vaak.</li>
+  </ul>
+  <p>In veel appartementencomplexen aan de Costa del Sol en in de Axarquía is vooral de houtskoolbarbecue op het terras of balkon verboden. Elders mag het wel, of alleen elektrisch. Hieronder leest u waar de regels staan en hoe u uitzoekt wat bij u geldt.</p>
 
   <h2 id="regels">Waar de regels staan</h2>
   <ul>
-    <li><strong>Statuten</strong> (<em>estatutos</em>): staan in de akte van de splitsing, vaak ingeschreven in het eigendomsregister. Wijzigen vraagt in principe alle eigenaren.</li>
+    <li><strong>Statuten</strong> (<em>estatutos</em>): staan in de akte van de splitsing, vaak ingeschreven in het eigendomsregister. Wijzigen vraagt in principe alle eigenaren. Een beperking voor privéterrassen moet er duidelijk in staan; dat oordeelde ook de rechtbank in Málaga.</li>
     <li><strong>Huishoudelijk reglement</strong> (<em>normas de régimen interior</em>): regels over het dagelijks gebruik, zoals zwembadtijden, huisdieren en barbecues. Die kan de vergadering met een meerderheid aannemen of wijzigen.</li>
     <li><strong>De wet op de appartementsrechten</strong> (<em>Ley de Propiedad Horizontal</em>, art. 7.2): eigenaren en bewoners mogen geen activiteiten uitvoeren die de statuten verbieden of die hinderlijk, ongezond of gevaarlijk zijn voor de buren. Ook zonder uitdrukkelijk verbod kan veel rook dus een probleem zijn.</li>
-    <li><strong>Gemeente</strong>: sommige gemeenten hebben regels over rook en vuur in de bebouwde kom. In het brandseizoen kunnen extra beperkingen gelden.</li>
+    <li><strong>Gemeente</strong>: sommige gemeenten hebben regels over rook en vuur in de bebouwde kom. In het brandseizoen gelden extra beperkingen (zie hieronder).</li>
   </ul>
   <p>Ook een terras dat u alleen zelf gebruikt, is vaak juridisch gemeenschappelijk eigendom met privégebruik. U mag er dan niet zomaar iets op bouwen, zoals een gemetselde barbecue.</p>
 
   <h2 id="vve">Wat de VvE kan doen</h2>
-  <p>Houdt een eigenaar of huurder zich niet aan de regels, dan vraagt de voorzitter eerst schriftelijk om te stoppen. Helpt dat niet, dan kan de vergadering besluiten naar de rechter te stappen (<em>acción de cesación</em>). De rechter kan het gebruik verbieden en een schadevergoeding opleggen. Het komt zelden zo ver, maar een slechte verstandhouding met de buren wilt u in een complex niet.</p>
+  <p>Houdt een eigenaar of huurder zich niet aan de regels, dan vraagt de voorzitter (<em>presidente</em>) eerst schriftelijk om te stoppen. Helpt dat niet, dan kan de vergadering besluiten naar de rechter te stappen (<em>acción de cesación</em>). De rechter kan het gebruik verbieden en een schadevergoeding opleggen. Het komt zelden zo ver, maar een slechte verstandhouding met de buren wilt u in een complex niet.</p>
+
+  <h2 id="brand">Brandseizoen in Andalusië</h2>
+  <p>Van <strong>1 juni tot 15 oktober</strong> geldt in Andalusië de periode van hoog brandgevaar. Dan is vuur maken verboden in bos- en natuurgebied en in een strook van <strong>400 meter</strong> daaromheen (<em>zona de influencia forestal</em>), ook voor barbecues. In droge jaren kan de Junta de Andalucía de periode verlengen.</p>
+  <p>Een appartement aan de boulevard van Torre del Mar of Torrox Costa ligt daar meestal buiten. Complexen en urbanisaties in de heuvels boven Nerja, Frigiliana of Cómpeta soms niet. Daar komt de <em>terral</em> bij, de hete landwind die in de zomer vonken ver kan meenemen. Gebruik in de zomer daarom liever geen houtskool, en vraag bij twijfel de gemeente (<em>ayuntamiento</em>) wat er op uw adres geldt.</p>
+
+  <h2 id="type">Gas, elektrisch of houtskool?</h2>
+  <table class="prices plain">
+    <thead><tr><th>Soort</th><th>Op een balkon of terras</th></tr></thead>
+    <tbody>
+      <tr><td>Elektrische tafelgrill of plancha</td><td>Geen open vuur en weinig rook. Bijna altijd toegestaan, check het reglement.</td></tr>
+      <tr><td>Elektrische terrasbarbecue</td><td>Echte grill zonder houtskool. Nodig: een geaard buitenstopcontact en genoeg vermogen op uw aansluiting; in oudere complexen ontbreekt dat vaak.</td></tr>
+      <tr><td>Gasbarbecue</td><td>Weinig rook. In Spanje met een gasfles <em>butano</em> of <em>propano</em>: zet die buiten in de schaduw, nooit binnen of in een dichte berging, en let op de vervaldatum van slang en drukregelaar. In sommige complexen verboden vanwege de fles; check het reglement en de verzekering.</td></tr>
+      <tr><td>Houtskool of hout</td><td>Veel rook en vonken. Wordt het vaakst verboden en geeft de meeste klachten van buren.</td></tr>
+      <tr><td>Gezamenlijke barbecueplek van de comunidad</td><td>Besluit van de vergadering nodig, de kosten worden gedeeld.</td></tr>
+    </tbody>
+  </table>
 
   <h2 id="uitzoeken">Zo zoekt u het uit</h2>
   <ol>
@@ -40,16 +68,21 @@ const faq = [
     <li>Wilt u de regels veranderen? Zet het op de agenda van de jaarvergadering. Een gezamenlijke barbecueplek bij het zwembad is vaak makkelijker te regelen dan een regel voor elk terras.</li>
   </ol>
 
-  <h2 id="alternatieven">Wat vaak wel mag</h2>
-  <table class="prices plain">
-    <thead><tr><th>Optie</th><th>Goed om te weten</th></tr></thead>
-    <tbody>
-      <tr><td>Elektrische tafelgrill of plancha</td><td>Geen open vuur en weinig rook. Vaak toegestaan, check het reglement.</td></tr>
-      <tr><td>Elektrische terrasbarbecue</td><td>Echte grill zonder houtskool. Let op het vermogen van uw stroomaansluiting.</td></tr>
-      <tr><td>Gasbarbecue</td><td>In sommige complexen verboden vanwege de gasfles. Check het reglement en de verzekering.</td></tr>
-      <tr><td>Gezamenlijke barbecueplek van de comunidad</td><td>Besluit van de vergadering nodig, de kosten worden gedeeld.</td></tr>
-    </tbody>
-  </table>
-  <p>Hebt u een huis met eigen tuin? Lees dan <a href="/nl/gidsen/bouwen-op-eigen-grond-spanje/buitenkeuken/">buitenkeuken en barbecue</a>, met de regels voor het brandseizoen.</p>
+  <h2 id="nederland">En in Nederland?</h2>
+  <p>Ook in Nederland is barbecueën op een balkon niet bij wet verboden. Het splitsingsreglement of huishoudelijk reglement van de VvE kan het wel verbieden, en veel huurcontracten van woningcorporaties verbieden open vuur of houtskool op het balkon. Veroorzaakt u veel rook, dan kunnen buren zich beroepen op het verbod op hinder in het Burgerlijk Wetboek. Sommige gemeenten hebben regels in hun APV, en bij groot natuurbrandgevaar kan de veiligheidsregio een stookverbod afkondigen.</p>
+
+  <h2 id="checklist">Checklist vóór u de barbecue aansteekt</h2>
+  <ul class="checks">
+    <li>Statuten, huishoudelijk reglement en recente notulen gecontroleerd</li>
+    <li>Huurt u? Het huurcontract staat het toe</li>
+    <li>Tussen 1 juni en 15 oktober in de heuvels: geen houtskool of hout</li>
+    <li>Barbecue op een stabiele, onbrandbare ondergrond, uit de wind</li>
+    <li>Gasfles buiten, slang en drukregelaar niet verlopen</li>
+    <li>Emmer water of brandblusser binnen handbereik</li>
+    <li>Rook trekt niet naar de ramen van de buren</li>
+    <li>As volledig laten afkoelen, nooit in de container</li>
+  </ul>
+
+  <p>Hebt u een huis met eigen tuin? Lees dan <a href="/nl/gidsen/bouwen-op-eigen-grond-spanje/buitenkeuken/">buitenkeuken en barbecue</a>, over een gemetselde barbecue en de regels voor het brandseizoen. Wilt u uw terras aanpakken, met een buitenstopcontact, nieuwe tegels of een pergola? Kijk bij <a href="/nl/renovatie/">renovatie</a>.</p>
   <p>Terug naar het overzicht: <a href="/nl/gidsen/bouwen-op-eigen-grond-spanje/">bouwen op eigen grond</a>.</p>
 </Guide>
