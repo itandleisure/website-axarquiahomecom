@@ -7,6 +7,7 @@
  *  - Google Analytics 4 of Plausible: bezoekers en bronnen per taal, inclusief
  *    verkeer uit ChatGPT, Perplexity enz. (optioneel)
  *  - Aanvragen uit de sheet "Aanvragen axarquiahome.com" (optioneel)
+ *  - DataForSEO: maandelijks zoekvolume van de Search Console-zoekwoorden (optioneel)
  * en ontvangt elke week van een Claude-routine:
  *  - Ubersuggest: posities van de gevolgde zoekwoorden en AI-zichtbaarheid
  *
@@ -26,16 +27,27 @@ const CONFIG = {
   TALEN: { nl: '/nl/', en: '/en/', de: '/de/' },
   // Hoeveel dagen per run opnieuw ophalen (Search Console werkt cijfers tot 3 dagen terug bij)
   DAGEN_VERVERSEN: 60,
+  // Zoekvolume (DataForSEO, Google Ads-cijfers): land en taal per taalmap van de pagina waarop het
+  // zoekwoord de meeste vertoningen had. Een gemeten volume wordt na VOLUME_DAGEN opnieuw opgehaald.
+  VOLUME_LANDEN: {
+    '/nl/': { land: 'NL', code: 2528, taal: 'nl' },
+    '/en/': { land: 'UK', code: 2826, taal: 'en' },
+    '/de/': { land: 'DE', code: 2276, taal: 'de' },
+    '/sv/': { land: 'SE', code: 2752, taal: 'sv' },
+    '/es/': { land: 'ES', code: 2724, taal: 'es' },
+  },
+  VOLUME_DAGEN: 90,
 };
 // Sleutels staan NIET in de code maar in Projectinstellingen > Scripteigenschappen:
 //   GA4_PROPERTY_ID, BING_API_KEY, PLAUSIBLE_API_KEY, AANVRAGEN_SHEET_ID, TOKEN (maakt setup() zelf aan),
-//   WACHTWOORD (voor de pagina axarquiahome.com/statistiek/)
+//   WACHTWOORD (voor de pagina axarquiahome.com/statistiek/),
+//   DATAFORSEO_LOGIN en DATAFORSEO_PASSWORD (API-login van DataForSEO, voor het zoekvolume)
 
 const AI_BRONNEN = /chatgpt|openai|perplexity|gemini|bard|copilot|claude|anthropic|deepseek|you\.com|phind|mistral|grok/i;
 
 const TABS = {
   gscDag: ['Google per dag', ['Datum', 'Taal', 'Klikken', 'Vertoningen', 'CTR', 'Positie']],
-  gscZw: ['Google zoekwoorden', ['Taal', 'Zoekwoord', 'Klikken', 'Vertoningen', 'Positie', 'Positie vorige 28 dagen']],
+  gscZw: ['Google zoekwoorden', ['Taal', 'Zoekwoord', 'Klikken', 'Vertoningen', 'Positie', 'Positie vorige 28 dagen', 'Land', 'Zoekvolume']],
   gscPag: ['Google pagina\'s', ['Taal', 'Pagina', 'Klikken', 'Vertoningen', 'Positie']],
   bing: ['Bing', ['Taal', 'Klikken', 'Vertoningen']],
   bingZw: ['Bing zoekwoorden', ['Zoekwoord', 'Klikken', 'Vertoningen', 'Positie']],
@@ -46,6 +58,8 @@ const TABS = {
   ai: ['AI-zichtbaarheid', ['Datum', 'Provider', 'Zichtbaarheid %', 'Vermeldingen', 'Gem. positie', 'Share of voice %']],
   aiPrompts: ['AI-prompts', ['Datum', 'Taal', 'Prompt', 'Genoemd', 'Positie', 'Providers', 'Wel genoemd']],
   log: ['Log', ['Tijd', 'Onderdeel', 'Resultaat']],
+  // Geheugen van gemeten zoekvolumes, zodat elk zoekwoord maar eens per VOLUME_DAGEN betaald wordt.
+  volume: ['Zoekvolume', ['Zoekwoord', 'Land', 'Zoekvolume', 'Gemeten']],
 };
 
 // ===== Eenmalig: setup =====
@@ -64,6 +78,7 @@ function setup() {
 // ===== Elke nacht =====
 function ververs() {
   stap_('Search Console', haalSearchConsole_);
+  if (prop_('DATAFORSEO_LOGIN')) stap_('Zoekvolume', haalZoekvolume_);
   if (prop_('BING_API_KEY')) stap_('Bing', haalBing_);
   if (prop_('GA4_PROPERTY_ID')) stap_('Google Analytics', haalGA4_);
   else if (prop_('PLAUSIBLE_API_KEY')) stap_('Plausible', haalPlausible_);
@@ -91,6 +106,14 @@ function haalSearchConsole_() {
   });
   upsert_('gscDag', nieuw, (r) => r[0] + '|' + r[1]);
 
+  // Land van elk zoekwoord: de taalmap van de pagina waarop het de meeste vertoningen had
+  const landVan = {}, best = {};
+  gsc_({ startDate: dag_(-29), endDate: eind, dimensions: ['query', 'page'], rowLimit: 25000 }).forEach((r) => {
+    const l = landVanPagina_(r.keys[1]);
+    if (l && r.impressions > (best[r.keys[0]] || 0)) { best[r.keys[0]] = r.impressions; landVan[r.keys[0]] = l.land; }
+  });
+  const vol = volumeGeheugen_();
+
   // Zoekwoorden en pagina's, laatste 28 dagen tegen de 28 dagen daarvoor
   const zw = [];
   const pag = [];
@@ -99,7 +122,11 @@ function haalSearchConsole_() {
     const toen = gsc_({ startDate: dag_(-57), endDate: dag_(-30), dimensions: ['query'], rowLimit: 1000, dimensionFilterGroups: filter_(t) });
     const vorige = {};
     toen.forEach((r) => (vorige[r.keys[0]] = rond_(r.position, 1)));
-    nu.forEach((r) => zw.push([t, r.keys[0], r.clicks, r.impressions, rond_(r.position, 1), vorige[r.keys[0]] || '']));
+    nu.forEach((r) => {
+      const l = landVan[r.keys[0]] || '';
+      const v = vol[r.keys[0].toLowerCase() + '|' + l];
+      zw.push([t, r.keys[0], r.clicks, r.impressions, rond_(r.position, 1), vorige[r.keys[0]] || '', l, v ? v[2] : '']);
+    });
     gsc_({ startDate: dag_(-29), endDate: eind, dimensions: ['page'], rowLimit: 200, dimensionFilterGroups: filter_(t) })
       .forEach((r) => pag.push([t, r.keys[0].replace(/^https?:\/\/[^/]+/, ''), r.clicks, r.impressions, rond_(r.position, 1)]));
   });
@@ -119,6 +146,108 @@ function gsc_(body) {
   });
   if (res.getResponseCode() !== 200) throw new Error('Search Console ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 300));
   return JSON.parse(res.getContentText()).rows || [];
+}
+
+// Voor Claude: posities, klikken en vertoningen per pagina+zoekwoord, per pagina en per zoekwoord.
+// Standaard de laatste 90 dagen, alle landen en talen. Werkt met jouw eigen Google-login (geen sleutel nodig).
+function gscExport_(d) {
+  const dagen = Math.min(Math.max(Number(d.dagen) || 90, 7), 480);
+  const start = dag_(-dagen);
+  const eind = dag_(-1);
+  const alles = (dims) => {
+    const rijen = [];
+    for (let startRow = 0; startRow < 100000; startRow += 25000) {
+      const deel = gsc_({ startDate: start, endDate: eind, dimensions: dims, rowLimit: 25000, startRow: startRow });
+      deel.forEach((r) => rijen.push(r));
+      if (deel.length < 25000) break;
+    }
+    return rijen.map((r) => {
+      const o = { klikken: r.clicks, vertoningen: r.impressions, ctr: rond_(r.ctr, 4), positie: rond_(r.position, 1) };
+      dims.forEach((k, i) => (o[k === 'page' ? 'pagina' : 'zoekwoord'] = k === 'page' ? r.keys[i].replace(/^https?:\/\/[^/]+/, '') : r.keys[i]));
+      return o;
+    });
+  };
+  log_('Search Console export', dagen + ' dagen opgevraagd door Claude');
+  return { site: CONFIG.GSC_SITE, start: start, eind: eind,
+    paginaZoekwoord: alles(['page', 'query']), paginas: alles(['page']), zoekwoorden: alles(['query']) };
+}
+
+function landVanPagina_(url) {
+  const pad = String(url).replace(/^https?:\/\/[^/]+/, '');
+  const k = Object.keys(CONFIG.VOLUME_LANDEN).find((p) => pad.indexOf(p) === 0);
+  return k ? CONFIG.VOLUME_LANDEN[k] : null;
+}
+
+// ===== Zoekvolume (DataForSEO) =====
+// Haalt het maandelijkse zoekvolume op van de zoekwoorden uit "Google zoekwoorden" die nog niet (of langer
+// dan VOLUME_DAGEN geleden) gemeten zijn, per land in één verzoek, en zet het in die tab.
+// Kosten: één verzoek per land met nieuwe zoekwoorden (tot 1000 per verzoek, ca. $0,075 per verzoek).
+function haalZoekvolume_() {
+  const zw = tab_('gscZw');
+  if (zw.getLastRow() < 2) return 'geen zoekwoorden';
+  const rijen = zw.getRange(2, 1, zw.getLastRow() - 1, 8).getValues();
+  const vol = volumeGeheugen_();
+  const grens = dag_(-CONFIG.VOLUME_DAGEN);
+  const perLand = {};
+  rijen.forEach((r) => {
+    const woord = String(r[1]).toLowerCase().trim(), land = r[6];
+    if (!land || !woord) return;
+    const oud = vol[woord + '|' + land];
+    if (oud && String(oud[3]) >= grens) return;
+    (perLand[land] = perLand[land] || {})[woord] = true;
+  });
+  const nieuw = [];
+  Object.keys(perLand).forEach((land) => {
+    const instel = Object.keys(CONFIG.VOLUME_LANDEN).map((k) => CONFIG.VOLUME_LANDEN[k]).find((x) => x.land === land);
+    const woorden = Object.keys(perLand[land]);
+    // Google Ads weigert lange zoekwoorden en vreemde tekens; die tellen als "niet te meten".
+    const ok = woorden.filter((w) => w.length <= 80 && w.split(/\s+/).length <= 10 && !/[^\p{L}\p{N}\s'&.-]/u.test(w));
+    woorden.filter((w) => ok.indexOf(w) < 0).forEach((w) => nieuw.push([w, land, '', dag_(0)]));
+    for (let i = 0; i < ok.length; i += 1000) {
+      const deel = ok.slice(i, i + 1000);
+      const gevonden = {};
+      dataforseo_('keywords_data/google_ads/search_volume/live',
+        [{ keywords: deel, location_code: instel.code, language_code: instel.taal }])
+        .forEach((x) => (gevonden[String(x.keyword).toLowerCase()] = x.search_volume || 0));
+      deel.forEach((w) => nieuw.push([w, land, w in gevonden ? gevonden[w] : '', dag_(0)]));
+    }
+  });
+  if (nieuw.length) upsert_('volume', nieuw, (r) => r[0] + '|' + r[1]);
+
+  // Volumes in de tab "Google zoekwoorden" zetten
+  const alles = volumeGeheugen_();
+  zw.getRange(2, 8, rijen.length, 1).setValues(rijen.map((r) => {
+    const v = alles[String(r[1]).toLowerCase().trim() + '|' + r[6]];
+    return [v ? v[2] : ''];
+  }));
+  return nieuw.length + ' zoekwoorden gemeten (' + Object.keys(perLand).join(', ') + ')';
+}
+
+function volumeGeheugen_() {
+  const sh = tab_('volume');
+  const uit = {};
+  if (sh.getLastRow() < 2) return uit;
+  sh.getRange(2, 1, sh.getLastRow() - 1, 4).getValues().forEach((r) => {
+    if (r[3] instanceof Date) r[3] = Utilities.formatDate(r[3], 'Europe/Madrid', 'yyyy-MM-dd');
+    uit[String(r[0]).toLowerCase() + '|' + r[1]] = r;
+  });
+  return uit;
+}
+
+function dataforseo_(pad, body) {
+  const auth = Utilities.base64Encode(prop_('DATAFORSEO_LOGIN') + ':' + prop_('DATAFORSEO_PASSWORD'));
+  const res = UrlFetchApp.fetch('https://api.dataforseo.com/v3/' + pad, {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { Authorization: 'Basic ' + auth },
+    payload: JSON.stringify(body),
+    muteHttpExceptions: true,
+  });
+  if (res.getResponseCode() !== 200) throw new Error('DataForSEO ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 300));
+  const j = JSON.parse(res.getContentText());
+  const taak = (j.tasks || [])[0] || {};
+  if (taak.status_code !== 20000) throw new Error('DataForSEO ' + taak.status_code + ': ' + taak.status_message);
+  return taak.result || [];
 }
 
 function filter_(taal) {
@@ -243,6 +372,8 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
     if (!d.token || d.token !== prop_('TOKEN')) return json_({ ok: false, error: 'Ongeldig token' });
+    // Leesverzoek van Claude: Search Console-cijfers per pagina en zoekwoord (alleen lezen).
+    if (d.actie === 'gsc') return json_({ ok: true, data: gscExport_(d) });
     const datum = d.datum || dag_(0);
     const lock = LockService.getScriptLock();
     lock.waitLock(20000);
@@ -319,7 +450,7 @@ function data_() {
       .map((r) => r.map((c) => (c instanceof Date ? Utilities.formatDate(c, 'Europe/Madrid', 'yyyy-MM-dd') : c)));
   };
   const uit = {};
-  Object.keys(TABS).forEach((k) => (uit[k] = k === 'log' ? lees(k).slice(-20) : lees(k)));
+  Object.keys(TABS).filter((k) => k !== 'volume').forEach((k) => (uit[k] = k === 'log' ? lees(k).slice(-20) : lees(k)));
   uit.aanvragen = aanvragen_();
   uit.bezoekersBron = prop_('GA4_PROPERTY_ID') ? 'Google Analytics' : prop_('PLAUSIBLE_API_KEY') ? 'Plausible' : '';
   uit.bingActief = !!prop_('BING_API_KEY');
@@ -356,6 +487,9 @@ function tab_(k) {
     sh = ss.insertSheet(naam);
     sh.getRange(1, 1, 1, kop.length).setValues([kop]).setFontWeight('bold');
     sh.setFrozenRows(1);
+  } else if (sh.getLastColumn() < kop.length) {
+    // Nieuwe kolommen erbij gekomen (bijv. Land en Zoekvolume): kop bijwerken
+    sh.getRange(1, 1, 1, kop.length).setValues([kop]).setFontWeight('bold');
   }
   return sh;
 }
