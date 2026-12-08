@@ -1,0 +1,148 @@
+/* Stijl L "Lovable-template": zachte, moderne SaaS-look bovenop global.css.
+   Afronding, zachte schaduwen, pill-labels, kaarten met hover en een afgeronde CTA-banner.
+   Uitzetten = de import van dit bestand in src/layouts/Base.astro weghalen. */
+:root {
+  --green: #173d2a;
+  --ochre: #d99a2b;
+  --ochre-dark: #bf831b;
+  --terra: #1f7a4d;       /* primaire kleur */
+  --terra-dark: #17603c;
+  --sun: #e8b04a;
+  --olive: #1f7a4d;
+  --sea: #173d2a;
+  --ink: #0f1a14;
+  --muted: #5b6660;
+  --line: #e3e8e4;
+  --sand: #f4f7f4;
+  --paper: #ffffff;
+  --white: #ffffff;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --ring: 0 0 0 4px rgb(31 122 77 / 0.15);
+  --shadow-sm: 0 1px 2px rgb(16 24 20 / 0.05);
+  --shadow: 0 1px 2px rgb(16 24 20 / 0.04), 0 8px 24px -6px rgb(16 24 20 / 0.10);
+  --shadow-lg: 0 2px 4px rgb(16 24 20 / 0.04), 0 24px 48px -12px rgb(16 24 20 / 0.18);
+  --grad: linear-gradient(135deg, #1f7a4d 0%, #2f9a63 55%, #d99a2b 130%);
+  --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --serif: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Inter Variable', system-ui, sans-serif;
+}
+
+body { background: var(--white); font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: var(--terra); text-decoration-color: rgb(31 122 77 / 0.35); }
+a:hover { color: var(--terra-dark); }
+:focus-visible { outline: 3px solid rgb(31 122 77 / 0.45); outline-offset: 2px; }
+h1, h2, h3 { letter-spacing: -0.025em; }
+h1 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
+h2 { font-weight: 800; letter-spacing: -0.03em; }
+
+/* Knoppen: pill-vorm, primair groen met gloed, secundair wit met rand */
+.btn { background: var(--terra); border: 1px solid var(--terra); color: #fff; border-radius: 999px; padding: 0.8em 1.5em; font-weight: 700; box-shadow: 0 6px 18px -6px rgb(31 122 77 / 0.55); transition: transform 0.15s, box-shadow 0.15s, background 0.15s; }
+.btn:hover { background: var(--terra-dark); border-color: var(--terra-dark); color: #fff; transform: translateY(-1px); box-shadow: 0 10px 24px -8px rgb(31 122 77 / 0.6); }
+.btn-ghost { background: #fff; color: var(--ink); border-color: var(--line); box-shadow: var(--shadow-sm); }
+.btn-ghost:hover { background: var(--sand); color: var(--ink); border-color: #cfd8d2; box-shadow: var(--shadow-sm); }
+.btn-light { background: #fff; color: var(--green); border-color: #fff; box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.35); }
+.btn-light:hover { background: #f1f5f2; border-color: #f1f5f2; color: var(--green); }
+
+/* Header: wit met blur, zachte onderrand */
+.topbar { background: var(--green); }
+.topbar a { color: #f3c97a; }
+.site-header { background: rgb(255 255 255 / 0.82); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid rgb(15 26 20 / 0.06); }
+.logo b, .footer-brand b { color: var(--terra); }
+.menu .nav-list a, .sub-toggle { font-weight: 500; font-size: 0.97rem; color: #34403a; }
+.menu .sub { border: 1px solid var(--line); border-top: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 8px; }
+.menu .sub a { border-radius: 10px; }
+.menu .sub a:hover { background: var(--sand); }
+.lang-switch a { border-radius: 8px; }
+@media (max-width: 1023px) {
+  .menu { background: #fff; border-bottom: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+}
+
+/* Hero: lichte kleurgloed, label als pill, foto afgerond met schaduw */
+.hero { position: relative; background: radial-gradient(60% 70% at 0% 0%, rgb(31 122 77 / 0.10), transparent 60%), radial-gradient(50% 60% at 100% 10%, rgb(217 154 43 / 0.14), transparent 60%), #fff; border-bottom: 0; overflow: hidden; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font); font-size: 0.85rem; font-weight: 600; color: var(--terra-dark); background: rgb(31 122 77 / 0.08); border: 1px solid rgb(31 122 77 / 0.18); padding: 5px 12px; border-radius: 999px; }
+.eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--terra); box-shadow: 0 0 0 3px rgb(31 122 77 / 0.18); }
+.lead { color: var(--muted); }
+.hero-photo { padding-top: clamp(24px, 5vw, 56px); }
+.hero-img { margin: 0; order: 0; position: relative; }
+.hero-img img { border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+.hero-img::after { content: ''; position: absolute; inset: -18px -18px auto auto; width: 120px; height: 120px; border-radius: 28px; background: var(--grad); opacity: 0.18; z-index: -1; transform: rotate(8deg); }
+@media (min-width: 960px) {
+  .hero-img { margin: 0; }
+  .hero-photo .hero-text { padding: 24px 0; }
+}
+@media (max-width: 959px) {
+  .hero-photo .hero-text { padding-top: 0; }
+  .hero-photo .hero-grid { gap: 28px; }
+  .hero-img { order: 1; }
+}
+.trust { display: flex; flex-wrap: wrap; gap: 10px; border-top: 0; padding: 0; margin-top: 2.4em; font-weight: 500; font-size: 0.95rem; }
+.trust li { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px 7px 10px; box-shadow: var(--shadow-sm); }
+.trust li::before { content: '✓'; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: rgb(31 122 77 / 0.12); color: var(--terra); font-size: 0.75rem; font-weight: 800; }
+
+/* Secties en kaarten */
+.section.alt { background: var(--sand); border: 0; }
+.card, .box, .package, .wizard, .toc, .answer, .calc-main, .calc-result, .calc-callout, .hm-panel { border: 1px solid var(--line) !important; border-radius: var(--radius-lg) !important; box-shadow: var(--shadow); background: #fff; }
+.card { transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; }
+a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: rgb(31 122 77 / 0.35) !important; }
+.box-dark { background: var(--green) linear-gradient(160deg, #1d4a33 0%, #123021 100%); border: 0 !important; box-shadow: var(--shadow-lg); }
+.box-dark .checks li::before { color: #f3c97a; }
+.checks li::before { color: var(--terra); }
+.package.featured { border: 2px solid var(--terra) !important; }
+.gallery img, .article-photo img { border-radius: var(--radius-lg); }
+.repair-cta { border-left: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--sand); }
+.ask-es { border-radius: 10px; }
+.todo { border-radius: var(--radius); }
+
+/* Dienstenlijst: kaartenraster met pijl in plaats van rijen */
+.service-list { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); border-top: 0; }
+.service-list li { border: 0; }
+.service-list a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 26px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; }
+.svc-icon { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; background: var(--grad); color: #fff; box-shadow: 0 8px 18px -8px rgb(31 122 77 / 0.7); }
+.service-list a:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: rgb(31 122 77 / 0.35); }
+.service-list a:hover h3 { text-decoration: none; }
+.service-list p { flex: 1; }
+.service-list .more { color: var(--terra); font-family: var(--font); }
+
+/* Keuzemenu homepage */
+body .home-menu .hm-tabs button { border-radius: 999px !important; font-weight: 600; }
+body .home-menu .hm-tabs button[aria-selected='true'] { background: var(--terra) !important; border-color: var(--terra) !important; box-shadow: 0 6px 16px -6px rgb(31 122 77 / 0.6); }
+body .home-menu .hm-panel li a::before { color: var(--terra); }
+
+/* Stappen: kaarten met genummerde badge */
+.steps { border-top: 0; gap: 18px; }
+.steps li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow); }
+.section.alt .steps li { background: #fff; }
+.steps li::before { content: counter(stap); display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--grad); color: #fff; font-size: 1.05rem; margin-bottom: 14px; box-shadow: 0 8px 18px -8px rgb(31 122 77 / 0.7); }
+
+/* Dorpen en tabs als pills */
+.villages li a, .villages li span, .place-tabs a { border-radius: 999px; }
+.villages li a:hover { border-color: var(--terra); background: rgb(31 122 77 / 0.06); color: var(--terra-dark); }
+.place-tabs a[aria-current='page'] { background: var(--terra); border-color: var(--terra); }
+
+/* FAQ: losse afgeronde vakken */
+.faq h2 { border-bottom: 0; padding-bottom: 0; margin-bottom: 0.8em; }
+.faq details { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 10px; box-shadow: var(--shadow-sm); transition: box-shadow 0.15s, border-color 0.15s; }
+.faq details[open] { border-color: rgb(31 122 77 / 0.35); box-shadow: var(--shadow); }
+.faq summary { font-weight: 600; }
+.faq summary::after { color: var(--terra); }
+
+/* CTA: afgeronde banner met verloop in plaats van een volle balk */
+.cta { background: transparent; padding: clamp(32px, 5vw, 56px) 0; }
+.cta-inner { position: relative; overflow: hidden; background: linear-gradient(135deg, #1d4a33 0%, #1f7a4d 60%, #3f9a5f 100%); border-radius: 28px; padding: clamp(28px, 5vw, 56px); box-shadow: var(--shadow-lg); }
+.cta-inner::after { content: ''; position: absolute; right: -80px; top: -80px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgb(243 201 122 / 0.45), transparent 70%); pointer-events: none; }
+.cta-inner > * { position: relative; z-index: 1; }
+
+/* Footer */
+.site-footer { background: #0e1712; }
+.site-footer a:hover { color: #f3c97a; }
+
+/* Formulieren en keuzehulp */
+.progress { border-radius: 99px; }
+.progress span { background: var(--grad); border-radius: 99px; }
+.choice span { border-radius: var(--radius); border-width: 1.5px; }
+.choice input:checked + span { border-color: var(--terra); background: rgb(31 122 77 / 0.06); box-shadow: var(--ring); }
+.field input, .field select, .field textarea { border-radius: 12px; border: 1px solid #d3dbd6; box-shadow: var(--shadow-sm); }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--terra); box-shadow: var(--ring); }
+.thumbs img { border-radius: 10px; }
+.calc-result { border-top: 1px solid var(--line) !important; }
+.cookie-bar { border-radius: 18px 18px 0 0; }
