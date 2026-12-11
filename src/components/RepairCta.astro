@@ -1,25 +1,43 @@
 ---
-// Opvallend aanvraagblok bovenaan reparatiepagina's (problemen, lekkage): bezoekers met een acuut
-// probleem willen het laten oplossen, niet eerst de hele pagina lezen. Linkt naar het aanvraagformulier
-// met dienst en onderwerp alvast ingevuld.
+// Opvallend aanvraagblok direct onder de intro. Drie varianten:
+// - repair (standaard): reparatiepagina's (problemen, lekkage), bezoekers met een acuut probleem
+// - diy: zelf-doen-pagina's, voor wie het liever laat doen
+// - service: gidsen die al bezoekers trekken, met een directe verwijzing naar de bijpassende dienst
+// Linkt naar het aanvraagformulier met dienst en onderwerp alvast ingevuld.
 import { ui, path, type Lang } from '../i18n';
 
-interface Props { lang: Lang; dienst?: string; onderwerp?: string; title?: string; }
-const { lang, dienst = 'onderhoud', onderwerp } = Astro.props;
-const text = {
-  nl: { title: 'Liever meteen laten oplossen?', text: 'Een vakman uit de Axarquía zoekt de oorzaak en repareert het. Ook als u zelf niet in Spanje bent. Vrijblijvend, binnen 24 uur reactie.', btn: 'Laat het oplossen' },
-  en: { title: 'Rather have it fixed straight away?', text: 'A local tradesman in the Axarquía finds the cause and repairs it, even if you are not in Spain. No obligation, reply within 24 hours.', btn: 'Get it fixed' },
-  de: { title: 'Lieber gleich beheben lassen?', text: 'Ein Handwerker aus der Axarquía findet die Ursache und repariert sie, auch wenn Sie nicht in Spanien sind. Unverbindlich, Antwort innerhalb von 24 Stunden.', btn: 'Jetzt beheben lassen' },
-  sv: { title: 'Hellre få det fixat direkt?', text: 'En hantverkare i Axarquía hittar orsaken och lagar det, även om du inte är i Spanien. Utan förpliktelser, svar inom 24 timmar.', btn: 'Få det fixat' },
-  es: { title: '¿Prefiere que lo arreglemos?', text: 'Un profesional de la Axarquía localiza la causa y la repara, aunque usted no esté en España. Sin compromiso, respuesta en 24 horas.', btn: 'Solicitar reparación' },
-}[lang] ?? { title: '', text: '', btn: ui[lang].askAdvice };
+type Variant = 'repair' | 'diy' | 'service';
+interface Props { lang: Lang; dienst?: string; onderwerp?: string; title?: string; text?: string; variant?: Variant; }
+const { lang, dienst = 'onderhoud', onderwerp, variant = 'repair' } = Astro.props;
+const texts: Record<Variant, Partial<Record<Lang, { title: string; text: string; btn: string }>>> = {
+  repair: {
+    nl: { title: 'Liever meteen laten oplossen?', text: 'Een vakman uit de Axarquía zoekt de oorzaak en repareert het. Ook als u zelf niet in Spanje bent. Vrijblijvend, binnen 24 uur reactie.', btn: 'Laat het oplossen' },
+    en: { title: 'Rather have it fixed straight away?', text: 'A local tradesman in the Axarquía finds the cause and repairs it, even if you are not in Spain. No obligation, reply within 24 hours.', btn: 'Get it fixed' },
+    de: { title: 'Lieber gleich beheben lassen?', text: 'Ein Handwerker aus der Axarquía findet die Ursache und repariert sie, auch wenn Sie nicht in Spanien sind. Unverbindlich, Antwort innerhalb von 24 Stunden.', btn: 'Jetzt beheben lassen' },
+    sv: { title: 'Hellre få det fixat direkt?', text: 'En hantverkare i Axarquía hittar orsaken och lagar det, även om du inte är i Spanien. Utan förpliktelser, svar inom 24 timmar.', btn: 'Få det fixat' },
+    es: { title: '¿Prefiere que lo arreglemos?', text: 'Un profesional de la Axarquía localiza la causa y la repara, aunque usted no esté en España. Sin compromiso, respuesta en 24 horas.', btn: 'Solicitar reparación' },
+  },
+  diy: {
+    nl: { title: 'Liever laten doen?', text: 'Een vakman uit de Axarquía doet het voor u, netjes en volgens de regels. Ook als u zelf niet in Spanje bent. Vrijblijvende prijs binnen 24 uur.', btn: 'Vraag een prijs' },
+    en: { title: 'Rather have it done for you?', text: 'A local tradesman in the Axarquía does the job properly and to the rules, even while you are away. Free quote, reply within 24 hours.', btn: 'Get a quote' },
+    de: { title: 'Lieber machen lassen?', text: 'Ein Handwerker aus der Axarquía erledigt das sauber und nach Vorschrift, auch wenn Sie nicht in Spanien sind. Unverbindliches Angebot innerhalb von 24 Stunden.', btn: 'Angebot anfragen' },
+    sv: { title: 'Hellre låta någon annan göra det?', text: 'En hantverkare i Axarquía gör jobbet ordentligt och enligt reglerna, även när du inte är på plats. Kostnadsfri offert inom 24 timmar.', btn: 'Få en offert' },
+  },
+  service: {
+    nl: { title: 'Wilt u dit laten regelen?', text: 'Een vakman uit de Axarquía komt kijken en geeft een vrijblijvende prijs. Ook als u zelf niet in Spanje bent. Reactie binnen 24 uur.', btn: 'Vraag een prijs' },
+    en: { title: 'Want this sorted for you?', text: 'A local tradesman in the Axarquía takes a look and gives you a free quote, even if you are not in Spain. Reply within 24 hours.', btn: 'Get a quote' },
+    de: { title: 'Möchten Sie das erledigen lassen?', text: 'Ein Handwerker aus der Axarquía schaut es sich an und macht Ihnen ein unverbindliches Angebot, auch wenn Sie nicht in Spanien sind. Antwort innerhalb von 24 Stunden.', btn: 'Angebot anfragen' },
+    sv: { title: 'Vill du få det ordnat?', text: 'En hantverkare i Axarquía tittar på det och ger dig en kostnadsfri offert, även om du inte är i Spanien. Svar inom 24 timmar.', btn: 'Få en offert' },
+  },
+};
+const text = texts[variant][lang] ?? texts.repair[lang] ?? { title: '', text: '', btn: ui[lang].askAdvice };
 const q = new URLSearchParams({ dienst, ...(onderwerp ? { onderwerp } : {}) }).toString();
 const href = `${path(lang, 'request')}?${q}`;
 ---
 <div class="repair-cta">
   <div>
     <p class="repair-cta-title">{Astro.props.title ?? text.title}</p>
-    <p class="note">{text.text}</p>
+    <p class="note">{Astro.props.text ?? text.text}</p>
   </div>
-  <a class="btn" href={href} data-cta="repair-top">{text.btn}</a>
+  <a class="btn" href={href} data-cta={`${variant}-top`}>{text.btn}</a>
 </div>

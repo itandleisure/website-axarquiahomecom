@@ -7,6 +7,8 @@ import Breadcrumbs from './Breadcrumbs.astro';
 import Faq from './Faq.astro';
 import Cta from './Cta.astro';
 import RepairCta from './RepairCta.astro';
+import KeyHoldingTip from './KeyHoldingTip.astro';
+import { keyHoldingTipPaths } from '../data/key-holding-tip';
 import ChecklistSignup from './ChecklistSignup.astro';
 import { checklistFor } from '../data/checklists';
 import { clusterForPage, clusterMembers, clusterChecklist } from '../data/clusters';
@@ -26,8 +28,10 @@ interface Props {
   ctaText?: string;
   /** Reparatiegids (lekkage e.d.): opvallend aanvraagblok direct onder de intro */
   repairCta?: boolean;
+  /** Gids die al bezoekers trekt: opvallende verwijzing naar de bijpassende dienst direct onder de intro */
+  serviceCta?: boolean;
 }
-const { slug, toc, faq = [], dienst, onderwerp, ctaTitle, ctaText, repairCta = false } = Astro.props;
+const { slug, toc, faq = [], dienst, onderwerp, ctaTitle, ctaText, repairCta = false, serviceCta = false } = Astro.props;
 const lang: Lang = Astro.props.lang ?? 'nl';
 const t = ui[lang];
 const list = guidesBy[lang];
@@ -79,8 +83,10 @@ const checklistId = checklistFor(lang, slug) ?? clusterChecklist(path, lang);
         <p class="lead">{g.lead}</p>
         <p class="note">{t.updated} {fmt(g.updated ?? g.published)}</p>
         {repairCta && <RepairCta lang={lang} dienst={dienst} onderwerp={onderwerp} />}
+        {!repairCta && serviceCta && <RepairCta lang={lang} dienst={dienst} onderwerp={onderwerp} variant="service" title={ctaTitle} />}
         <ArticlePhoto photo={photo} lead />
         <slot />
+        {keyHoldingTipPaths.has(path) && <KeyHoldingTip lang={lang} />}
         {checklistId && <ChecklistSignup lang={lang} id={checklistId} compact />}
       </div>
       <aside class="toc">
