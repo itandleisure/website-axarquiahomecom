@@ -1,0 +1,21 @@
+---
+// Verwijzing naar sleutelbeheer op gidsen over problemen die vooral ontstaan als het huis leeg staat
+// (lekkage, geen water, vocht, winter). Welke pagina's: src/data/key-holding-tip.ts
+import { type Lang } from '../i18n';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = ({
+  nl: { title: 'Staat uw huis vaak leeg?', text: 'Met sleutelbeheer kijken wij elke één of twee weken in uw huis, sturen u foto’s en grijpen direct in bij lekkage, vocht of stormschade. Zo merkt u het niet pas als u terugkomt. Maandelijks opzegbaar.', btn: 'Meer over sleutelbeheer', href: '/nl/sleutelbeheer/' },
+  en: { title: 'Is your home empty for much of the year?', text: 'With key holding we check your home every week or two, send you photos and act straight away on leaks, damp or storm damage, so you don’t find out when you come back. Cancel monthly.', btn: 'See key holding', href: '/en/key-holding/' },
+  de: { title: 'Steht Ihr Haus oft leer?', text: 'Mit unserer Hausbetreuung schauen wir alle ein bis zwei Wochen nach Ihrem Haus, schicken Ihnen Fotos und handeln sofort bei Lecks, Feuchtigkeit oder Sturmschäden. Monatlich kündbar.', btn: 'Mehr zur Hausbetreuung', href: '/de/hausbetreuung/' },
+} as Partial<Record<Lang, { title: string; text: string; btn: string; href: string }>>)[lang];
+---
+{t && (
+  <div class="repair-cta key-tip">
+    <div>
+      <p class="repair-cta-title">{t.title}</p>
+      <p class="note">{t.text}</p>
+    </div>
+    <a class="btn btn-small" href={t.href} data-cta="key-holding-tip">{t.btn}</a>
+  </div>
+)}

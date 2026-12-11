@@ -796,9 +796,9 @@ export const guidesEn: GuideMeta[] = [
   {
     slug: 'heating-and-cooling-spain',
     title: 'Heating and cooling your house in Spain: every option compared',
-    seoTitle: 'Heating a house in Spain: every option compared',
+    seoTitle: 'Heating a house in Spain: 8 options with costs (2026)',
     short: 'Heating and cooling',
-    description: 'Which heating suits your house in the Axarquía? Heat pump, aerotermia, wood burner, pellet stove, butane, infrared and underfloor heating compared.',
+    description: 'Cold house in Spain? Heat pump, aerotermia, wood burner, pellets, butane and infrared compared on purchase and running costs. See what suits yours.',
     lead: 'Spanish houses are built for summer, so in winter it is often colder indoors than out. There is no single best heating. Here are all the options side by side, with what they cost and which suits your house.',
     keyword: 'heating a house in spain',
     minutes: 8,

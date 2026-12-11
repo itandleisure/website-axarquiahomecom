@@ -8,6 +8,8 @@ import Faq from './Faq.astro';
 import Cta from './Cta.astro';
 import Todo from './Todo.astro';
 import RepairCta from './RepairCta.astro';
+import KeyHoldingTip from './KeyHoldingTip.astro';
+import { keyHoldingTipPaths } from '../data/key-holding-tip';
 import ChecklistSignup from './ChecklistSignup.astro';
 import { clusterChecklist } from '../data/clusters';
 import { site } from '../data/site';
@@ -67,6 +69,7 @@ const article = {
         <p class="lead">{t.lead}</p>
         <p class="note">{u.updated} {fmt(t.updated ?? t.published)}</p>
         {kind === 'problems' && <RepairCta lang={lang} dienst={t.dienst} onderwerp={t.onderwerp} />}
+        {kind === 'diy' && <RepairCta lang={lang} dienst={t.dienst} onderwerp={t.onderwerp} variant="diy" />}
         <ArticlePhoto photo={photo.lead} lead />
         <div class="answer">
           <p class="answer-title">{u.shortAnswer}</p>
@@ -99,6 +102,7 @@ const article = {
             {s.after && <Fragment set:html={s.after} />}
           </>
         ))}
+        {keyHoldingTipPaths.has(path) && <KeyHoldingTip lang={lang} />}
         <h2 id="links">{u.alsoUseful}</h2>
         <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
         {checklistId && <ChecklistSignup lang={lang} id={checklistId} compact />}
